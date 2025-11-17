@@ -41,26 +41,26 @@ cp nginx.conf /etc/nginx/sites-available/supernote.mydomain.com.conf
 
 Open the `supernote.mydomain.com.conf` file and update it with your actual domain name.
 
-Create a symbolic link of the file to the `sites-enabled` directory.
+Create a symbolic link of the file to the `sites-enabled` directory:
 
 ```
 sudo ln -s /etc/nginx/sites-available/supernite.nick.place.conf /etc/nginx/sites-enabled/
 ```
 
-Check the configuration status and reload the config in Nginx.
+Check the configuration status and reload the config in Nginx:
 
 ```
 sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-build the frontend for production instead of running the dev server.
+Build the frontend for production instead of running the dev server:
 
 ```
 docker compose exec supernote-service bash -c "cd /home/supernote/cloud && npm run build"
 ```
 
-Update the Nginx config inside the container
+Update the Nginx config inside the container:
 
 ```
 docker compose exec supernote-service sed -i 's|proxy_pass http://127.0.0.1:9888;|root /home/supernote/cloud/dist;\n                try_files $uri $uri/ /index.html;|' /etc/nginx/nginx.conf
@@ -72,7 +72,7 @@ Restart the service:
 docker compose restart supernote-service
 ```
 
-For good measure, also restart Nginx on the host again.
+For good measure, also restart Nginx on the host again:
 
 ```
 sudo systemctl reload nginx
@@ -86,9 +86,11 @@ Even though I was initially able to register my account on my Private Cloud serv
 
 > "Private Cloud Sync Failed. Network connection failure."
 
-After shutting down the server and rebuilding it with these same instructions, I logged out and turned off the "Private Cloud" toggle in the device settings under "Security & Privacy." Then I re-enabled it and re-entered the address and credentials to log in. 
+After shutting down the server and rebuilding it with these same instructions, I logged out and turned off the "Private Cloud" toggle in the device settings under "Security & Privacy." Then, I re-enabled it and re-entered the address and credentials to log in. 
 
-Now it will not let me log in on the device. Works just fine loggging in in the browser, the device still seems to associate itself with a previous account. When trying to log back in on the new Private Cloud server, I see:
+Now it will not let me log in on the device. It works just fine when logging in with the browser, but the device still seems to associate itself with a previous account. 
+
+When trying to log back in on the new Private Cloud server, I see:
 
 > Unable to log in. Please log in with the Private cloud account linked to this Supernote: me@mydomain.com
 
@@ -100,6 +102,6 @@ Also, while I am able to log in on the Supernote Partner app, I frequently see t
 
 # Conclusion
 
-There are still a ton of quirks to work out before this is a viable alternative to reliable host your own server and sync files locally.
+There are still a ton of quirks to work out before this is a viable alternative to reliably host your own server and sync files locally.
 
 Maybe the errors I'm encountering are occuring because I'm trying to use a real production domain name. The app should be set up to use a simple Docker Compose deployment that is compatible with a real domain behind SSL.
